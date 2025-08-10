@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wasser-Tracker</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="appbar">
+    <h1>💧 Wasser-Tracker fürs Bebi</h1>
+    <button id="openSettings" class="btn ghost" aria-label="Einstellungen">⚙️</button>
+  </header>
+
+  <main class="shell">
+    <section class="card">
+      <div class="goal-row">
+        <div>
+          <div class="label">Heutiges Ziel</div>
+          <div class="goal">2.0 L</div>
+        </div>
+        <div class="chip" id="dayLabel">Heute</div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-stats">
+          <div>
+            <div class="label">Getrunken</div>
+            <div class="value" id="totalLiters">0.0 L</div>
+          </div>
+          <div>
+            <div class="label">Verbleibend</div>
+            <div class="value" id="remainingLiters">2.0 L</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="last-add" id="lastAdd">Noch nichts hinzugefügt.</div>
+
+      <button id="addGlass" class="big-btn">
+        🥛<span id="glassSizeLabel">+250 ml</span>
+      </button>
+
+      <div class="fine-actions">
+        <button id="undo" class="btn link" disabled>Rückgängig</button>
+        <button id="resetToday" class="btn link danger">Heute zurücksetzen</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings modal -->
+  <dialog id="settings">
+    <form method="dialog" class="settings-card">
+      <h2>Einstellungen</h2>
+      <label class="field">
+        <span>Glasgröße (ml)</span>
+        <input id="glassInput" type="number" min="50" max="1000" step="10" inputmode="numeric" />
+        <small class="hint">Z. B. 200, 250, 300 …</small>
+      </label>
+
+      <div class="grid two">
+        <button value="cancel" class="btn ghost">Abbrechen</button>
+        <button id="saveSettings" value="default" class="btn primary">Speichern</button>
+      </div>
+
+      <p class="reset-note">
+        Tägliches Reset um <strong>03:00</strong> lokale Zeit.
+      </p>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <small>Reset täglich 03:00 · Daten lokal auf deinem Gerät</small>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
